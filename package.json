@@ -1,0 +1,30 @@
+{
+  "name": "raj-vaidhahi-wedding",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "description": "Raj & Vaidhahi — Ultra-Premium Royal Indian Digital Wedding Invitation",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node postbuild.mjs",
+    "server": "node index.js",
+    "start": "npm run build && node index.js",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "framer-motion": "^11.15.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^2.5.2",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.6"
+  }
+}
