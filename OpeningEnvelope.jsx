@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
-import { MandalaBackdrop, FloralCorner } from './RoyalOrnaments';
+import { MandalaBackdrop } from './RoyalOrnaments';
 
 export function OpeningEnvelope({ couple, onBeforeOpen, onOpened }) {
   const [stage, setStage] = useState('sealed'); // 'sealed' | 'opening' | 'done'
@@ -20,7 +20,7 @@ export function OpeningEnvelope({ couple, onBeforeOpen, onOpened }) {
     timerRef.current = window.setTimeout(() => {
       setStage('done');
       onOpened();
-    }, 5500);
+    }, 4850);
   };
 
   const handleSkip = () => {
@@ -34,18 +34,15 @@ export function OpeningEnvelope({ couple, onBeforeOpen, onOpened }) {
 
   const groomInitial = (couple.groomName || 'R').trim().charAt(0).toUpperCase();
   const brideInitial = (couple.brideName || 'V').trim().charAt(0).toUpperCase();
+  const isOpening = stage === 'opening';
 
   return (
     <motion.div
-      initial={{ opacity: 1, scale: 1 }}
-      animate={
-        stage === 'opening'
-          ? { opacity: [1, 1, 0], scale: [1, 1, 1.025] }
-          : { opacity: 1, scale: 1 }
-      }
+      initial={{ opacity: 1 }}
+      animate={isOpening ? { opacity: [1, 1, 0] } : { opacity: 1 }}
       transition={
-        stage === 'opening'
-          ? { duration: 5.5, times: [0, 0.81, 1], ease: [0.22, 1, 0.36, 1] }
+        isOpening
+          ? { duration: 4.85, times: [0, 0.8, 1], ease: [0.22, 1, 0.36, 1] }
           : undefined
       }
       style={{
@@ -53,28 +50,28 @@ export function OpeningEnvelope({ couple, onBeforeOpen, onOpened }) {
         inset: 0,
         zIndex: 150,
         background:
-          'radial-gradient(circle at 50% 28%, #6D142D 0%, #3E0817 55%, #1E030A 100%)',
+          'radial-gradient(circle at 50% 42%, #8F1B36 0%, #5B0F23 52%, #2B0510 100%)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
         padding: '1.25rem',
         overflow: 'hidden',
-        willChange: 'transform, opacity',
+        willChange: 'opacity',
         backfaceVisibility: 'hidden',
       }}
     >
-      {/* Ambient Rotating Mandala behind Envelope */}
+      {/* Large Geometric Mandala Ring Backdrop */}
       <MandalaBackdrop
-        opacity={0.14}
+        opacity={0.18}
         style={{
           position: 'absolute',
-          width: 'min(760px, 140vw)',
-          height: 'min(760px, 140vw)',
+          width: 'min(840px, 150vw)',
+          height: 'min(840px, 150vw)',
         }}
       />
 
-      {/* Floating Golden Sparkles */}
+      {/* Ambient Golden Sparkles */}
       <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
         {[
           { top: '14%', left: '16%', delay: '0s' },
@@ -100,93 +97,104 @@ export function OpeningEnvelope({ couple, onBeforeOpen, onOpened }) {
         ))}
       </div>
 
-      {/* Top Sacred Heading */}
-      <motion.p
+      {/* Top Invitation Text & Couple Script Header (fades smoothly when opening) */}
+      <motion.div
         initial={{ opacity: 0, y: -12 }}
-        animate={stage === 'opening' ? { opacity: 0, y: -18 } : { opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="font-display"
+        animate={isOpening ? { opacity: 0, y: -14 } : { opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         style={{
-          margin: '0 0 1.4rem',
-          color: '#F3DFAC',
-          fontSize: 'clamp(0.75rem, 2vw, 0.92rem)',
-          letterSpacing: '0.32em',
-          textTransform: 'uppercase',
           textAlign: 'center',
+          marginBottom: 'clamp(1.2rem, 3vw, 1.85rem)',
           position: 'relative',
           zIndex: 2,
         }}
       >
-        ✦ {couple.envelopePrompt} ✦
-      </motion.p>
+        <p
+          className="font-display"
+          style={{
+            margin: '0 0 0.35rem',
+            color: '#F3DFAC',
+            fontSize: 'clamp(0.75rem, 2vw, 0.92rem)',
+            letterSpacing: '0.32em',
+            textTransform: 'uppercase',
+          }}
+        >
+          {couple.envelopePrompt}
+        </p>
+        <div
+          className="font-script"
+          style={{
+            fontSize: 'clamp(2.35rem, 6.2vw, 3.35rem)',
+            color: '#FFF7E8',
+            lineHeight: 1.08,
+            textShadow: '0 4px 18px rgba(0, 0, 0, 0.28)',
+          }}
+        >
+          {couple.groomName} &amp; {couple.brideName}
+        </div>
+      </motion.div>
 
-      {/* 3D Royal Wedding Envelope */}
+      {/* 3D Physical Envelope Container (no overflow:hidden so flap & card rise cleanly above!) */}
       <motion.div
-        initial={{ scale: 0.92, opacity: 0, y: 18 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ scale: 0.94, opacity: 0, y: 14 }}
+        animate={
+          isOpening
+            ? { scale: 1, opacity: 1, y: 58 }
+            : { scale: 1, opacity: 1, y: 0 }
+        }
+        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         style={{
           position: 'relative',
-          width: 'min(520px, 92vw)',
-          height: 'clamp(320px, 56vw, 370px)',
-          perspective: 1600,
-          zIndex: 3,
+          width: 'min(430px, 88vw)',
+          height: 'clamp(260px, 50vw, 295px)',
+          perspective: 1400,
+          zIndex: 4,
+          willChange: 'transform',
         }}
       >
-        {/* Envelope Back Body */}
-        <motion.div
-          animate={stage === 'opening' ? { y: 36, opacity: 0.45 } : { y: 0, opacity: 1 }}
-          transition={{ duration: 1.5, delay: 1.4, ease: [0.22, 1, 0.36, 1] }}
+        {/* Layer 1: Envelope Back Body */}
+        <div
           style={{
             position: 'absolute',
             inset: 0,
-            borderRadius: '20px',
-            background: 'linear-gradient(150deg, #621128 0%, #3E0817 65%, #27040E 100%)',
-            border: '1.5px solid rgba(212, 175, 55, 0.68)',
+            zIndex: 1,
+            borderRadius: '14px',
+            background: 'linear-gradient(155deg, #841835 0%, #580D22 100%)',
+            border: '1.5px solid rgba(235, 198, 114, 0.72)',
             boxShadow:
-              '0 32px 80px rgba(8, 1, 3, 0.72), 0 0 42px rgba(212, 175, 55, 0.18), inset 0 0 28px rgba(212, 175, 55, 0.12)',
-            overflow: 'hidden',
+              '0 28px 65px rgba(15, 2, 6, 0.58), 0 0 36px rgba(212, 175, 55, 0.16)',
           }}
-        >
-          <FloralCorner position="top-left" light />
-          <FloralCorner position="top-right" light />
-          <FloralCorner position="bottom-left" light />
-          <FloralCorner position="bottom-right" light />
-        </motion.div>
+        />
 
-        {/* Inner Rising Invitation Card — rises slowly and cleanly in full unobstructed view */}
+        {/* Layer 2: Rising Ivory Invitation Card (tucked inside pocket, rises smoothly up) */}
         <motion.div
           animate={
-            stage === 'opening'
-              ? {
-                  y: [0, -140, -56],
-                  scale: [1, 1.04, 1.12],
-                  boxShadow: '0 32px 85px rgba(10, 1, 4, 0.78)',
-                }
-              : { y: 0, scale: 1 }
+            isOpening
+              ? { y: -124 }
+              : { y: 0 }
           }
           transition={{
-            duration: 2.25,
-            delay: 1.35,
-            times: [0, 0.52, 1],
-            ease: [0.16, 1, 0.3, 1],
+            duration: 1.55,
+            delay: 1.15,
+            ease: [0.22, 1, 0.36, 1],
           }}
           style={{
             position: 'absolute',
-            left: '5%',
-            right: '5%',
-            top: '8%',
-            bottom: '8%',
-            borderRadius: '16px',
-            background: 'linear-gradient(180deg, #FFFDF8 0%, #F7EFE0 100%)',
-            border: '2px solid rgba(212, 175, 55, 0.85)',
+            left: '6.5%',
+            right: '6.5%',
+            top: '6%',
+            bottom: '6%',
+            zIndex: 2,
+            borderRadius: '10px',
+            background: 'linear-gradient(180deg, #FFFFFF 0%, #FCF6EA 100%)',
+            border: '1.5px solid rgba(212, 175, 55, 0.78)',
+            boxShadow: '0 10px 30px rgba(28, 4, 10, 0.32)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            justifyContent: 'center',
+            justifyContent: 'flex-start',
             textAlign: 'center',
-            padding: '1.6rem 1.35rem',
-            zIndex: stage === 'opening' ? 5 : 2,
+            padding: '1.25rem 1rem 0',
             willChange: 'transform',
             backfaceVisibility: 'hidden',
           }}
@@ -194,95 +202,103 @@ export function OpeningEnvelope({ couple, onBeforeOpen, onOpened }) {
           <div
             style={{
               position: 'absolute',
-              inset: 9,
-              border: '1px solid rgba(212, 175, 55, 0.42)',
-              borderRadius: '10px',
+              inset: 7,
+              border: '1px solid rgba(212, 175, 55, 0.34)',
+              borderRadius: '6px',
               pointerEvents: 'none',
             }}
           />
-          <FloralCorner position="top-left" />
-          <FloralCorner position="top-right" />
-          <FloralCorner position="bottom-left" />
-          <FloralCorner position="bottom-right" />
 
           <span
             className="font-script"
             style={{
-              color: '#8D5B14',
-              fontSize: 'clamp(1.45rem, 4vw, 1.95rem)',
-              lineHeight: 1.2,
+              fontSize: 'clamp(1.7rem, 4.8vw, 2.25rem)',
+              color: '#5A0F24',
+              lineHeight: 1.12,
             }}
           >
-            {couple.envelopePrompt}
+            {couple.groomName} &amp; {couple.brideName}
           </span>
-          <h1
-            className="font-display"
+
+          <div
             style={{
-              margin: '0.45rem 0 0.35rem',
-              color: '#4A091B',
-              fontSize: 'clamp(1.7rem, 5vw, 2.55rem)',
-              fontWeight: 700,
-              letterSpacing: '0.1em',
+              width: 72,
+              height: 1,
+              margin: '0.42rem auto 0.48rem',
+              background: 'linear-gradient(90deg, transparent, #C6972C, transparent)',
             }}
-          >
-            {couple.groomName} <span style={{ color: '#C6972C' }}>&amp;</span> {couple.brideName}
-          </h1>
-          <p
-            className="font-serif"
-            style={{
-              margin: '0 0 0.35rem',
-              color: '#6E4A53',
-              fontSize: 'clamp(0.98rem, 2.4vw, 1.16rem)',
-              fontStyle: 'italic',
-            }}
-          >
-            Royal Wedding Celebration
-          </p>
+          />
+
           <span
             className="font-display"
             style={{
-              marginTop: '0.25rem',
-              fontSize: '0.68rem',
-              letterSpacing: '0.22em',
+              fontSize: 'clamp(0.6rem, 1.5vw, 0.72rem)',
+              letterSpacing: '0.24em',
               textTransform: 'uppercase',
               color: '#9C7420',
               fontWeight: 600,
             }}
           >
-            ✦ Welcome With Warm Blessings ✦
+            {couple.envelopePrompt}
           </span>
         </motion.div>
 
-        {/* Left & Right Diagonal Pocket Folds — slide gently down as card presents clearly */}
-        <motion.div
+        {/* Layer 3: Stationary Front V-Pocket Folds (always stays in front of lower half of card) */}
+        <div
           aria-hidden="true"
-          animate={stage === 'opening' ? { y: 84, opacity: 0.22 } : { y: 0, opacity: 1 }}
-          transition={{ duration: 1.45, delay: 1.5, ease: [0.22, 1, 0.36, 1] }}
           style={{
             position: 'absolute',
             inset: 0,
-            borderRadius: '20px',
+            borderRadius: '14px',
             overflow: 'hidden',
             zIndex: 3,
             pointerEvents: 'none',
-            willChange: 'transform, opacity',
           }}
         >
-          <svg viewBox="0 0 520 360" preserveAspectRatio="none" style={{ width: '100%', height: '100%' }}>
-            <polygon points="0,0 265,195 0,360" fill="#4D0B1E" stroke="rgba(212,175,55,0.42)" strokeWidth="1.2" />
-            <polygon points="520,0 255,195 520,360" fill="#43091A" stroke="rgba(212,175,55,0.42)" strokeWidth="1.2" />
-            <polygon points="0,360 260,168 520,360" fill="#5A0F24" stroke="rgba(212,175,55,0.58)" strokeWidth="1.4" />
+          <svg viewBox="0 0 430 295" preserveAspectRatio="none" style={{ width: '100%', height: '100%', display: 'block' }}>
+            <defs>
+              <linearGradient id="pocketSide" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#941C3D" />
+                <stop offset="100%" stopColor="#651027" />
+              </linearGradient>
+              <linearGradient id="pocketBottom" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#A62145" />
+                <stop offset="100%" stopColor="#72142D" />
+              </linearGradient>
+            </defs>
+            <polygon
+              points="0,0 215,162 0,295"
+              fill="url(#pocketSide)"
+              stroke="rgba(243, 223, 172, 0.55)"
+              strokeWidth="1.2"
+            />
+            <polygon
+              points="430,0 215,162 430,295"
+              fill="url(#pocketSide)"
+              stroke="rgba(243, 223, 172, 0.55)"
+              strokeWidth="1.2"
+            />
+            <polygon
+              points="0,295 215,142 430,295"
+              fill="url(#pocketBottom)"
+              stroke="rgba(243, 223, 172, 0.68)"
+              strokeWidth="1.35"
+            />
           </svg>
-        </motion.div>
+        </div>
 
-        {/* Top 3D Animated Flap — slow, smooth uncurl */}
+        {/* Layer 4: Top Triangular Flap — flips smoothly UP 180° above envelope */}
         <motion.div
+          initial={{ rotateX: 0, zIndex: 5 }}
           animate={
-            stage === 'opening'
-              ? { rotateX: -178, opacity: 0.35 }
-              : { rotateX: 0, opacity: 1 }
+            isOpening
+              ? { rotateX: 180, zIndex: 1 }
+              : { rotateX: 0, zIndex: 5 }
           }
-          transition={{ duration: 1.65, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          transition={{
+            rotateX: { duration: 1.05, delay: 0.25, ease: [0.22, 1, 0.36, 1] },
+            zIndex: { delay: 0.72, duration: 0.01 },
+          }}
           style={{
             position: 'absolute',
             top: 0,
@@ -291,123 +307,117 @@ export function OpeningEnvelope({ couple, onBeforeOpen, onOpened }) {
             height: '58%',
             transformOrigin: 'top center',
             transformStyle: 'preserve-3d',
-            zIndex: stage === 'opening' ? 1 : 4,
             pointerEvents: 'none',
-            willChange: 'transform, opacity',
+            willChange: 'transform',
           }}
         >
-          <svg viewBox="0 0 520 210" preserveAspectRatio="none" style={{ width: '100%', height: '100%' }}>
+          <svg viewBox="0 0 430 172" preserveAspectRatio="none" style={{ width: '100%', height: '100%', display: 'block' }}>
             <defs>
-              <linearGradient id="flapGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#721430" />
-                <stop offset="100%" stopColor="#3B0716" />
+              <linearGradient id="flapGradRef" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#9C1F41" />
+                <stop offset="100%" stopColor="#681129" />
               </linearGradient>
             </defs>
             <polygon
-              points="0,0 520,0 260,204"
-              fill="url(#flapGrad)"
-              stroke="#D4AF37"
-              strokeOpacity="0.72"
-              strokeWidth="1.8"
+              points="0,0 430,0 215,168"
+              fill="url(#flapGradRef)"
+              stroke="#E5C57B"
+              strokeOpacity="0.82"
+              strokeWidth="1.6"
             />
           </svg>
         </motion.div>
 
-        {/* Interactive Golden Wax Seal */}
-        <motion.button
-          type="button"
-          onClick={handleOpen}
-          aria-label="Break golden wax seal to open wedding invitation"
-          animate={
-            stage === 'opening'
-              ? { scale: [1, 1.18, 0.85], opacity: [1, 1, 0], rotate: 18 }
-              : { scale: [1, 1.035, 1] }
-          }
-          transition={
-            stage === 'opening'
-              ? { duration: 0.9, ease: [0.22, 1, 0.36, 1] }
-              : { duration: 3.0, repeat: Infinity, ease: 'easeInOut' }
-          }
+        {/* Layer 5: Interactive Golden Wax Seal */}
+        <div
           style={{
             position: 'absolute',
             left: '50%',
-            top: '51%',
+            top: '54%',
             transform: 'translate(-50%, -50%)',
-            width: 92,
-            height: 92,
-            borderRadius: '50%',
-            border: '2px solid rgba(255, 245, 210, 0.8)',
-            background:
-              'radial-gradient(circle at 32% 30%, #FFF3C4 0%, #E3BC57 38%, #B58521 78%, #7C580F 100%)',
-            boxShadow:
-              '0 12px 30px rgba(0, 0, 0, 0.55), 0 0 28px rgba(212, 175, 55, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.65)',
             zIndex: 6,
-            cursor: 'pointer',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#3B0716',
-            willChange: 'transform, opacity',
           }}
         >
-          <div
+          <motion.button
+            type="button"
+            onClick={handleOpen}
+            aria-label="Break golden wax seal to open wedding invitation"
+            animate={
+              isOpening
+                ? { scale: [1, 1.15, 0.6], opacity: [1, 1, 0] }
+                : { scale: [1, 1.035, 1] }
+            }
+            transition={
+              isOpening
+                ? { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
+                : { duration: 2.8, repeat: Infinity, ease: 'easeInOut' }
+            }
             style={{
-              width: 72,
-              height: 72,
+              width: 82,
+              height: 82,
               borderRadius: '50%',
-              border: '1.2px dashed rgba(59, 7, 22, 0.42)',
+              border: '2px solid rgba(255, 248, 220, 0.85)',
+              background:
+                'radial-gradient(circle at 32% 30%, #FFF7D6 0%, #E7C363 40%, #C08F27 78%, #8C6413 100%)',
+              boxShadow:
+                '0 10px 26px rgba(0, 0, 0, 0.42), 0 0 28px rgba(243, 223, 172, 0.65), inset 0 2px 5px rgba(255, 255, 255, 0.72)',
+              cursor: 'pointer',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
+              color: '#4A091B',
+              willChange: 'transform, opacity',
             }}
           >
-            <span className="font-display" style={{ fontSize: '1.1rem', fontWeight: 700, letterSpacing: '0.06em' }}>
-              {groomInitial}♥{brideInitial}
-            </span>
-            <span style={{ fontSize: '0.52rem', letterSpacing: '0.16em', textTransform: 'uppercase', fontWeight: 700 }}>
-              Royal Seal
-            </span>
-          </div>
-        </motion.button>
+            <div
+              style={{
+                width: 64,
+                height: 64,
+                borderRadius: '50%',
+                border: '1px solid rgba(74, 9, 27, 0.25)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <span className="font-serif" style={{ fontSize: '1.25rem', fontWeight: 700, letterSpacing: '0.04em' }}>
+                {groomInitial}♥{brideInitial}
+              </span>
+            </div>
+          </motion.button>
+        </div>
       </motion.div>
 
-      {/* Bottom Details + OPEN INVITATION CTA */}
+      {/* Bottom OPEN INVITATION Pill CTA (fades cleanly when clicked) */}
       <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={stage === 'opening' ? { opacity: 0, y: 14 } : { opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0, y: 12 }}
+        animate={isOpening ? { opacity: 0, y: 12 } : { opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         style={{
-          marginTop: '1.65rem',
+          marginTop: 'clamp(1.6rem, 3.8vw, 2.3rem)',
           textAlign: 'center',
           position: 'relative',
           zIndex: 4,
+          pointerEvents: isOpening ? 'none' : 'auto',
         }}
       >
-        <p
-          className="font-serif"
-          style={{
-            margin: '0 0 1.1rem',
-            color: '#F6DCE1',
-            fontSize: 'clamp(1.1rem, 2.8vw, 1.35rem)',
-            letterSpacing: '0.06em',
-          }}
-        >
-          {couple.groomName} &amp; {couple.brideName}
-        </p>
         <button
           type="button"
           className="btn-royal-gold"
           onClick={handleOpen}
           disabled={stage !== 'sealed'}
+          style={{
+            padding: '0.92rem 2.35rem',
+            boxShadow: '0 10px 32px rgba(235, 198, 114, 0.42)',
+          }}
         >
           <Sparkles size={16} />
           <span>Open Invitation</span>
         </button>
       </motion.div>
 
-      {stage === 'opening' && (
+      {isOpening && (
         <button
           type="button"
           onClick={handleSkip}
